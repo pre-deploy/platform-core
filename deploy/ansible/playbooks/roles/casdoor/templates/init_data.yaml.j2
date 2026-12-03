@@ -1,0 +1,36 @@
+organizations:
+  - owner: admin
+    name: test-org
+    displayName: Test Organization
+    passwordType: bcrypt
+    # Обязательно укажите домен или адрес, иначе Casdoor может использовать дефолтный сертификат
+    defaultAvatar: https://cdn.casbin.org/img/casbin.svg
+
+applications:
+  - owner: admin
+    name: api-gateway-app
+    organization: test-org
+    displayName: API Gateway OIDC
+    # Укажите жестко заданные креды для вашего API-шлюза
+    clientId: {{ casdoor_client_id }}
+    clientSecret: {{ casdoor_client_secret }}
+    # Разрешенные типы грантов для OIDC
+    grantTypes:
+      - authorization_code
+      - refresh_token
+      - client_credentials
+    # Callback URL вашего API-шлюза (замените на актуальный адрес шлюза)
+    redirectUris:
+      - http://apisix:9080/callback
+    enablePassword: true
+    enableSignUp: false
+
+users:
+  - owner: test-org
+    name: {{ casdoor_org_admin }}
+    displayName: Administrator
+    password: {{ casdoor_org_admin_password }}
+    email: testuser@example.com
+    signupApplication: api-gateway-app
+    isAdmin: true
+
