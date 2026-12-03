@@ -1,0 +1,69 @@
+- name: Install required packages for repository setup
+  ansible.builtin.apt:
+    name:
+      - ca-certificates
+      - curl
+      - gnupg
+    state: present
+    update_cache: true
+
+- name: Create keyrings directory
+  ansible.builtin.file:
+    path: /usr/share/keyrings
+    state: directory
+    mode: "0755"
+
+- name: Download and dearmor Apache APISIX GPG key
+  ansible.builtin.shell: |
+    curl -fsSL https://repos.apiseven.com/pubkey.gpg | gpg --dearmor --yes -o /usr/share/keyrings/apache-apisix.gpg
+  args:
+    creates: /usr/share/keyrings/apache-apisix.gpg
+
+- name: Set repository URL based on architecture
+  ansible.builtin.set_fact:
+    apisix_repo_url: >-
+      {{ 'https://repos.apiseven.com/packages/debian' }}
+
+- name: Add Apache APISIX APT repository
+  ansible.builtin.apt_repository:
+    repo: "deb [signed-by=/usr/share/keyrings/apache-apisix.gpg] {{ apisix_repo_url }} {{ debian_codename }} main"
+    filename: apache-apisix
+    state: present
+
+- name: Install Apache APISIX package (without starting yet)
+  ansible.builtin.apt:
+    name: apisix
+    state: present
+    update_cache: true
+
+- name: Deploy APISIX core configuration (config.yaml)
+  ansible.builtin.template:
+    src: templates/config.yaml.j2
+    dest: "{{ apisix_conf_dir }}/config.yaml"
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart APISIX
+
+- name: Deploy APISIX standalone routing rules (apisix.yaml)
+  ansible.builtin.template:
+    src: templates/apisix.yaml.j2
+    dest: "{{ apisix_conf_dir }}/apisix.yaml"
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Initialize APISIX environment
+  ansible.builtin.command: apisix init
+  changed_when: false
+
+- name: Validate APISIX and generated NGINX configuration
+  ansible.builtin.command: apisix test
+  changed_when: false
+
+- name: Enable and start Apache APISIX service
+  ansible.builtin.systemd:
+    name: apisix
+    state: started
+    enabled: true
+

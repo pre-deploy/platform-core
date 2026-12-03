@@ -1,0 +1,5 @@
+---
+- name: Restart Casdoor
+  ansible.builtin.systemd:
+    name: casdoor
+    state: restarted

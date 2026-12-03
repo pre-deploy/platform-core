@@ -1,0 +1,19 @@
+    # Настройки APISIX
+    apisix_version: "3.11.0-debian"
+    apisix_listen_port: 9080
+    apisix_conf_dir: /usr/local/apisix/conf
+    debian_codename: "debian12"
+
+    # Настройки Casdoor (OIDC)
+    apisix_casdoor_url: "http://192.168.1.10:8000"
+    apisix_casdoor_client_id: "goapp"
+    apisix_casdoor_client_secret: "change_me_to_random_string!"
+    apisix_public_url: "http://192.168.1.5:9080"
+    oidc_session_secret: "change_me_to_random_string!" # Min 16 symbols
+
+    # Бэкенд-серверы приложений
+    app_backend_port: 30080
+    app_backend_nodes:
+      - "192.168.1.81"
+      - "192.168.1.82"
+      - "192.168.1.83"

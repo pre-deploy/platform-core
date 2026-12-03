@@ -1,0 +1,9 @@
+---
+- name: Restart APISIX
+  ansible.builtin.command: apisix test
+  notify: Do Restart APISIX
+
+- name: Do Restart APISIX
+  ansible.builtin.systemd:
+    name: apisix
+    state: restarted

@@ -1,0 +1,11 @@
+# Terraform sensitive data
+.terraform/
+*.tfstate
+*.tfvars
+*.backup
+*.lock.hcl
+
+# Ansible variables and pass
+**/defaults/main.yml
+**/defaults/main.yaml
+*.vault_pass

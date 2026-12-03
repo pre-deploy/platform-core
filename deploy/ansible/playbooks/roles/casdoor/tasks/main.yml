@@ -1,0 +1,62 @@
+---
+- name: Create system group for Casdoor
+  ansible.builtin.group:
+    name: "{{ casdoor_group }}"
+    system: true
+    state: present
+
+- name: Create system user for Casdoor
+  ansible.builtin.user:
+    name: "{{ casdoor_user }}"
+    group: "{{ casdoor_group }}"
+    home: "{{ casdoor_home }}"
+    shell: /usr/sbin/nologin
+    system: true
+    create_home: true
+    state: present
+
+- name: Create required directories
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: "{{ casdoor_user }}"
+    group: "{{ casdoor_group }}"
+    mode: '0755'
+  loop:
+    - "{{ casdoor_home }}/data"
+
+- name: Download and extract Casdoor binary
+  ansible.builtin.unarchive:
+    src: "https://github.com/casdoor/casdoor/releases/download/{{ casdoor_version  }}/casdoor_{{ casdoor_arch }}.tar.gz"
+    dest: "{{ casdoor_home }}"
+    remote_src: true
+    #extra_opts: [--strip-components=1]
+    owner: "{{ casdoor_user }}"
+    group: "{{ casdoor_group }}"
+    #creates: "{{ casdoor_bin_dir }}/casdoor"
+
+- name: Create config app.conf
+  ansible.builtin.template:
+    src: app.conf.j2
+    dest: "{{ casdoor_home }}/conf/app.conf"
+    owner: "{{ casdoor_user }}"
+    group: "{{ casdoor_group }}"
+    mode: "0600"
+  no_log: true
+  notify: Restart casdoor
+
+- name: Create systemd unit file for Casdoor service
+  ansible.builtin.template:
+    src: casdoor.service.j2
+    dest: /etc/systemd/system/casdoor.service
+    owner: "{{ casdoor_user }}"
+    group: "{{ casdoor_group }}"
+    mode: "0644"
+  notify: Restart casdoor
+
+- name: Enable Casdoor service in systemd and start it
+  ansible.builtin.systemd:
+    name: casdoor
+    enabled: true
+    state: started
+    daemon_reload: true

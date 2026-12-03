@@ -1,0 +1,38 @@
+upstreams:
+  - id: app_servers_upstream
+    type: roundrobin
+    nodes:
+{% for node in app_backend_nodes %}
+      "{{ node }}:{{ app_backend_port }}": 1
+{% endfor %}
+    checks:
+      active:
+        type: http
+        http_path: /health
+        healthy:
+          interval: 5
+          successes: 2
+        unhealthy:
+          interval: 5
+          http_failures: 3
+
+routes:
+  - id: app_oidc_route
+    uri: /*
+    upstream_id: app_servers_upstream
+    plugins:
+      openid-connect:
+        client_id: "{{ apisix_casdoor_client_id }}"
+        client_secret: "{{ apisix_casdoor_client_secret }}"
+        discovery: "{{ apisix_casdoor_url }}/.well-known/openid-configuration"
+        redirect_uri: "{{ apisix_public_url }}/callback"
+        logout_path: "/logout"
+        scope: "openid profile email"
+        bearer_only: false
+        set_access_token_header: true
+        access_token_in_authorization_header: true
+        set_userinfo_header: true
+        session:
+          secret: "{{ oidc_session_secret }}"
+
+#END

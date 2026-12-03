@@ -1,0 +1,46 @@
+---
+- name: Update package cache and install PostgreSQL with dependencies
+  apt:
+    name:
+      - postgresql
+      - python3-psycopg2
+    state: present
+    update_cache: true
+
+- name: Ensure PostgreSQL service is started and enabled
+  service:
+    name: postgresql
+    state: started
+    enabled: true
+
+- name: Create user "admin" with password
+  community.postgresql.postgresql_user:
+    name: admin
+    password: "{{ vault_pgsql_admin_password }}"
+    role_attr_flags: CREATEDB,NOSUPERUSER
+  no_log: true
+  become_user: postgres
+
+- name: Create database "application" with owner "admin"
+  community.postgresql.postgresql_db:
+    name: application
+    owner: admin
+  become_user: postgres
+
+- name: Find PostgreSQL configuration file path
+  ansible.builtin.find:
+    paths: /etc/postgresql
+    patterns: postgresql.conf
+    recurse: yes
+  register: pg_conf_file
+
+- name: Set PostgreSQL configuration directory variable
+  ansible.builtin.set_fact:
+    pg_conf_dir: "{{ pg_conf_file.files[0].path | dirname }}"
+
+- name: Allow PostgreSQL to listen on external interfaces (listen_addresses)
+  ansible.builtin.lineinfile:
+    path: "{{ pg_conf_dir }}/postgresql.conf"
+    regexp: '^#?listen_addresses\s*='
+    line: "listen_addresses = '*'"
+  notify: Restart postgresql

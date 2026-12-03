@@ -1,0 +1,7 @@
+apisix:
+  node_listen: {{ apisix_listen_port }}
+
+deployment:
+  role: data_plane
+  role_data_plane:
+    config_provider: yaml

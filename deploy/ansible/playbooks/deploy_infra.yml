@@ -1,0 +1,14 @@
+---
+- name: Deploy infrastructure
+  hosts: gateway_nodes
+  become: true
+  gather_facts: true
+  roles:
+    - role: postgres
+      tags: [postgres, db]
+
+    - role: casdoor
+      tags: [casdoor, auth]
+
+    - role: apisix
+      tags: [apisix, gateway]

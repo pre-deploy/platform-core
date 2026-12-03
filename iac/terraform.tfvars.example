@@ -1,0 +1,19 @@
+pve_api_endpoint = "https://10.0.0.10:8006/"
+pve_api_token = "tofu@pam!pve-tofu=UUID"
+
+pve_node_name = "pve1"
+
+pve_template_id = 9001
+
+pve_datastore_id = "local-lvm"
+pve_cloudinit_datastore_id = "local-lvm"
+pve_cloudinit_snippet = "local:snippets/qemu-agent.yaml"
+pve_net_bridge = "vmbr1"
+
+vm_net_gateway = "192.168.1.1"
+vm_net_dns_servers = ["10.0.0.5"]
+
+vm_apigw_ip_address = "192.168.1.5/24"
+vm_casdoor_ip_address = "192.168.1.10/24"
+vm_pgsql_ip_address = "192.168.1.170/24"
+vm_reverse_ip_address = "192.168.1.40/24"

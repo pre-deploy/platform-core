@@ -1,0 +1,6 @@
+---
+casdoor_version: "v4.26.0"
+casdoor_arch: "Linux_x86_64"
+casdoor_user: "casdoor"
+casdoor_group: "casdoor"
+casdoor_home: "/opt/casdoor"
