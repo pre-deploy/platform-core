@@ -40,7 +40,7 @@ resource "proxmox_virtual_environment_vm" "reverse-proxy" {
 
     ip_config {
       ipv4 {
-        address = var.vm_reverse_ip_address
+        address = var.vm_docker_ip_address
         gateway = var.vm_net_gateway
       }
     }
