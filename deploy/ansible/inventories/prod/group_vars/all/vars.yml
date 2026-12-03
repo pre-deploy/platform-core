@@ -14,4 +14,7 @@ casdoor_org_admin: "{{ vault_casdoor_org_admin }}"
 casdoor_org_admin_password: "{{ vault_casdoor_org_admin_password }}"
 
 # PostgreSQL
+pgsql_admin_user: "{{ vault_pgsql_admin_user }}"
 pgsql_admin_password: "{{ vault_pgsql_admin_password }}"
+pgsql_admin_db: "{{ vault_pgsql_admin_db }}"
+

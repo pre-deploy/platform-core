@@ -1,0 +1,11 @@
+services:
+  user-service:
+    image: {{ app_image }}
+    container_name: {{ app_name }}
+    ports:
+      - "{{ app_port }}:{{ app_port }}"
+    environment:
+      - HTTP_IPADDR={{ app_ip_addr }}
+      - HTTP_PORT={{ app_port }}
+      - DB_URL={{ app_user_service_db_url }}
+    restart: unless-stopped

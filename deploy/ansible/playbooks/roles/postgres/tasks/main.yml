@@ -15,8 +15,8 @@
 
 - name: Create user admin with password
   community.postgresql.postgresql_user:
-    name: appadmin
-    password: "{{ vault_pgsql_admin_password }}"
+    name: "{{ pgsql_admin_user }}"
+    password: "{{ pgsql_admin_password }}"
     role_attr_flags: CREATEDB,NOSUPERUSER
   no_log: true
   become_user: postgres
@@ -24,7 +24,7 @@
 - name: Create database "application" with owner admin
   community.postgresql.postgresql_db:
     name: application
-    owner: appadmin
+    owner: "{{ pgsql_admin_user }}"
   no_log: true
   become_user: postgres
 
@@ -44,4 +44,11 @@
     path: "{{ pg_conf_dir }}/postgresql.conf"
     regexp: '^#?listen_addresses\s*='
     line: "listen_addresses = '*'"
+  notify: Restart postgresql
+
+- name: Разрешить удаленный доступ по сети в pg_hba.conf
+  ansible.builtin.lineinfile:
+    path: "{{ pg_conf_dir }}/pg_hba.conf"
+    line: "host    all             all             0.0.0.0/0               scram-sha-256"
+    state: present
   notify: Restart postgresql

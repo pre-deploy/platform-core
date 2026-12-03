@@ -9,3 +9,4 @@ ansible-playbook playbooks/deploy_infra.yml --ask-vault-pass
 ansible-playbook playbooks/deploy_infra.yml --tags casdoor --ask-vault-pass
 ansible-playbook playbooks/deploy_infra.yml --tags apisix --ask-vault-pass
 ansible-playbook playbooks/deploy_infra.yml --tags postgres --ask-vault-pass
+ansible-playbook playbooks/deploy_infra.yml --tags docker --ask-vault-pass

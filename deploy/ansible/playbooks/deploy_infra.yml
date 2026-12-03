@@ -22,3 +22,11 @@
   roles:
     - role: postgres
       tags: [postgres, db]
+
+- name: Deploy application in Docker
+  hosts: proxmox_vms_docker
+  become: true
+  gather_facts: true
+  roles:
+    - role: docker
+      tags: [docker, app]

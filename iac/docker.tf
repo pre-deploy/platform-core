@@ -1,5 +1,5 @@
-resource "proxmox_virtual_environment_vm" "reverse-proxy" {
-  name        = "ubuntu-2404-reverse-proxy"
+resource "proxmox_virtual_environment_vm" "docker" {
+  name        = "ubuntu-2404-docker"
   description = "Managed by OpenTofu"
   node_name   = var.pve_node_name
   started     = true

@@ -44,6 +44,6 @@ variable "vm_casdoor_ip_address" {
 variable "vm_pgsql_ip_address" {
   type = string
 }
-variable "vm_reverse_ip_address" {
+variable "vm_docker_ip_address" {
   type = string
 }

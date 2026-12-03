@@ -1,0 +1,14 @@
+---
+app_dir: /opt/myapp
+compose_file_src: ./docker-compose.yml
+
+app_name: user-service
+app_image: nginx:alpine
+app_ip_addr: 0.0.0.0
+app_port: 8880
+app_env: test
+
+app_db_address: 192.168.1.170
+app_db_port: 5432
+
+app_user_service_db_url: "postgresql://{{ pgsql_admin_user }}:{{ pgsql_admin_password }}@{{ app_db_address }}:{{ app_db_port }}/{{ pgsql_admin_db }}"
