@@ -31,10 +31,19 @@ variable "pve_net_bridge" {
 variable "vm_net_gateway" {
   type = string
 }
-variable "dns_servers" {
+variable "vm_net_dns_servers" {
   type = list(string)
 }
 
+variable "vm_apigw_ip_address" {
+  type = string
+}
+variable "vm_casdoor_ip_address" {
+  type = string
+}
 variable "vm_pgsql_ip_address" {
+  type = string
+}
+variable "vm_reverse_ip_address" {
   type = string
 }

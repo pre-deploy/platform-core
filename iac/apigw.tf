@@ -1,10 +1,10 @@
 resource "proxmox_virtual_environment_vm" "apigw" {
   name        = "ubuntu-2404-apigw"
   description = "Managed by OpenTofu"
-  node_name   = vars.pve_node_name
+  node_name   = var.pve_node_name
 
   clone {
-    vm_id = vars.pve_template_id
+    vm_id = var.pve_template_id
   }
 
   cpu {
@@ -21,30 +21,30 @@ resource "proxmox_virtual_environment_vm" "apigw" {
   }
 
   network_device {
-    bridge = vars.pve_net_bridge
+    bridge = var.pve_net_bridge
   }
 
   disk {
-    datastore_id = vars.pve_datastore_id
+    datastore_id = var.pve_datastore_id
     interface    = "scsi0"
     size         = 5
   }
 
   initialization {
-    datastore_id = vars.pve_cloudinit_datastore_id
+    datastore_id = var.pve_cloudinit_datastore_id
 
     dns {
-      servers = vars.vm_net_dns_servers
+      servers = var.vm_net_dns_servers
     }
 
     ip_config {
       ipv4 {
-        address = vars.vm_apigw_ip_address
-        gateway = vars.vm_net_gateway
+        address = var.vm_apigw_ip_address
+        gateway = var.vm_net_gateway
       }
     }
 
-    user_data_file_id = vars.pve_cloudinit_snippet
+    user_data_file_id = var.pve_cloudinit_snippet
   }
 }
 
