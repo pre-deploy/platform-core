@@ -1,9 +1,7 @@
 # APISIX
-apisix_version: "3.11.0-debian"
 apisix_admin_key: "{{ vault_apisix_admin_key }}"
 
 # Casdoor
-casdoor_version: "v1.700.0"
 casdoor_db_password: "{{ vault_casdoor_db_password }}"
 oidc_session_secret: "{{ vault_oidc_session_secret }}"
 casdoor_client_secret: "{{ vault_casdoor_client_secret }}"

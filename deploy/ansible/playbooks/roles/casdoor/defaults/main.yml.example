@@ -1,6 +1,12 @@
 ---
 casdoor_version: "v4.26.0"
 casdoor_arch: "Linux_x86_64"
+casdoor_home: "/opt/casdoor"
 casdoor_user: "casdoor"
 casdoor_group: "casdoor"
-casdoor_home: "/opt/casdoor"
+
+casdoor_port: 8000
+casdoor_runmode: "prod"
+
+# Настройки БД (PostgreSQL)
+casdoor_db_driver: "sqlite"
