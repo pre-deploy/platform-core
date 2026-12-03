@@ -1,0 +1,15 @@
+[Unit]
+Description=Casdoor Identity Service
+After=network.target
+
+[Service]
+Type=simple
+User={{ casdoor_user }}
+Group={{ casdoor_group }}
+WorkingDirectory={{ casdoor_home }}
+ExecStart={{ casdoor_home }}/casdoor --config {{ casdoor_home }}/conf/app.conf
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

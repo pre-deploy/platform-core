@@ -1,6 +1,6 @@
 ---
 - name: Deploy infrastructure
-  hosts: gateway_nodes
+  hosts: proxmox_vms_casdoor
   become: true
   gather_facts: true
   roles:
