@@ -35,6 +35,15 @@
     group: "{{ casdoor_group }}"
     #creates: "{{ casdoor_bin_dir }}/casdoor"
 
+- name: Create init_file
+  ansible.builtin.template:
+    src: init_data.yaml.j2
+    dest: "{{ casdoor_home }}/conf/init_data.yaml"
+    owner: "{{ casdoor_user }}"
+    group: "{{ casdoor_group }}"
+    mode: "0600"
+  no_log: true
+
 - name: Create config app.conf
   ansible.builtin.template:
     src: app.conf.j2
@@ -43,7 +52,6 @@
     group: "{{ casdoor_group }}"
     mode: "0600"
   no_log: true
-  notify: Restart casdoor
 
 - name: Create systemd unit file for Casdoor service
   ansible.builtin.template:

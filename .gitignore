@@ -9,3 +9,4 @@
 **/defaults/main.yml
 **/defaults/main.yaml
 *.vault_pass
+hosts.ini.prod

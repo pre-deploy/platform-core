@@ -13,18 +13,19 @@
     state: started
     enabled: true
 
-- name: Create user "admin" with password
+- name: Create user admin with password
   community.postgresql.postgresql_user:
-    name: admin
+    name: appadmin
     password: "{{ vault_pgsql_admin_password }}"
     role_attr_flags: CREATEDB,NOSUPERUSER
   no_log: true
   become_user: postgres
 
-- name: Create database "application" with owner "admin"
+- name: Create database "application" with owner admin
   community.postgresql.postgresql_db:
     name: application
-    owner: admin
+    owner: appadmin
+  no_log: true
   become_user: postgres
 
 - name: Find PostgreSQL configuration file path
